@@ -26,7 +26,7 @@ const FOOTER_CONFIG = {
   showStatuses: true, // extension status pills
   showGitBranch: true, // (main)
   showModel: true, // claude-sonnet-4-6
-  showSessionLimit: true, // OpenAI/Codex: 70% 4h32m
+  showSessionLimit: false, // OpenAI/Codex: 70% 4h32m
 };
 // ─────────────────────────────────────────────────────────────────────────────
 

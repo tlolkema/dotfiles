@@ -6,7 +6,9 @@
 
 ## Sub-agents
 
-- When a skill requests any sub-agent, use the `subagent` tool regardless of the requested agent name. Agent names are roles, not separate definitions.
+- Start a subagent process only when the user explicitly requests one or an applicable skill instructs you to use one.
+- Otherwise, complete the task in the current process.
+- For authorized delegation, use the `subagent` tool regardless of the requested agent name. Agent names are roles, not separate definitions.
 - Include the requested agent name, role, task, and restrictions in the `task` parameter. Treat `explore` as read-only research.
 - For a delegated skill, include its absolute `SKILL.md` path in `task`. Require the child to read and follow that file before doing the work.
 - Do not rely on the `skills` parameter to load full instructions. If you use it, supply absolute skill paths, not bare names.

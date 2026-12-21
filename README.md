@@ -35,7 +35,17 @@ rm ~/Library/LaunchAgents/com.timlolkema.homebrew-autoupdate.plist
 
 ## Sub-agents in pi
 
-`@jerryan/pi-subagent-lite` provides one `subagent` tool for all agent roles. `pi/AGENTS.md` defines role mapping and delegated skill instructions.
+`pi/extensions/subagent` provides one `subagent` tool for all agent roles. It starts a separate process only when the user explicitly requests a subagent or an applicable skill instructs the agent to use one. `pi/AGENTS.md` defines role mapping and delegated skill instructions.
+
+Subagents default to `openai-codex/gpt-6.1-terra`. To change the model, edit `model` in `pi/extensions/subagent/config.json`. Use `provider/model` from `pi --list-models`. Each new call reads the file.
+
+Each call shows the model and cumulative input, output, and cache token usage during execution and when complete. Counts become available after the first model response. These are actual usage counts, not advance estimates. Usage remains visible after failures and is included in session totals. Run `/reload` to load changes.
+
+The local extension is based on `@jerryan/pi-subagent-lite` 0.2.0 (MIT). Tests use mock child processes and make no model requests:
+
+```sh
+node --experimental-strip-types --test pi/extensions/subagent/*.test.ts
+```
 
 ## Project MCP servers from agents.toml
 

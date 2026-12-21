@@ -2,19 +2,27 @@
   "quietStartup": true,
   "lastChangelogVersion": "999999999.0.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
-  "defaultThinkingLevel": "high",
+  "defaultModel": "gpt-6.3-astra",
+  "defaultThinkingLevel": "medium",
   "enabledModels": [
-    "openai-codex/gpt-6-astra",
-    "openai-codex/gpt-6.1-sol"
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.1-terra",
+    "minimax/DeepSeek-Flash"
   ],
   "skills": [
     "~/.claude/skills",
     "~/.codex/skills"
   ],
   "theme": "onedark",
+  "extensions": [
+    "-builtin:mcp"
+  ],
   "packages": [
-    "git:github.com/MasuRii/pi-rtk-optimizer",
-    "npm:@jerryan/pi-subagent-lite@0.2.0"
-  ]
+    "git:github.com/MasuRii/pi-rtk-optimizer"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:github.com/MasuRii/pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0"
+  },
+  "radiusIntroShown": true
 }
