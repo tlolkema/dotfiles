@@ -3,6 +3,10 @@
 
 [includeIf "gitdir:~/work/"]
 	path = ~/.gitconfig-labdigital
+
+[pager]
+	diff = ~/dotfiles/scripts/dunk-pager
+
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true

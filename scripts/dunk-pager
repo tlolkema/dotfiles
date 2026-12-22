@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Run Dunk with Git's patch on stdin and a separate terminal for the UI."""
+import os
+import pty
+import re
+import select
+import signal
+import termios
+import tty
+
+# Graphite: canvas, panels, context lines and line numbers. Keep diff highlights.
+BASE = re.compile(rb'\x1b\[48;2;(?:17;19;21|23;26;29|29;33;38|24;28;32|30;35;40|20;24;27)m')
+
+
+def main():
+    terminal = os.open('/dev/tty', os.O_RDWR)
+    original = termios.tcgetattr(terminal)
+    patch = os.dup(0)
+    pid, master = pty.fork()
+    if not pid:
+        os.dup2(patch, 0)
+        termios.tcsetwinsize(1, termios.tcgetwinsize(terminal))
+        os.execvp('dunk', ['dunk', 'pager'])
+    os.close(patch)
+    os.close(0)
+
+    def resize(*_):
+        termios.tcsetwinsize(master, termios.tcgetwinsize(terminal))
+
+    signal.signal(signal.SIGWINCH, resize)
+    pending = b''
+    try:
+        tty.setraw(terminal)
+        while True:
+            ready, _, _ = select.select([terminal, master], [], [])
+            if master in ready:
+                data = os.read(master, 65536)
+                if not data:
+                    break
+                data = pending + data
+                # A color sequence can span two reads.
+                tail = re.search(rb'\x1b(?:\[[0-9;]*)?$', data)
+                end = tail.start() if tail else len(data)
+                pending = data[end:]
+                os.write(1, BASE.sub(b'\x1b[49m', data[:end]))
+            if terminal in ready:
+                os.write(master, os.read(terminal, 4096))
+        if pending:
+            os.write(1, pending)
+    finally:
+        termios.tcsetattr(terminal, termios.TCSANOW, original)
+        os.close(master)
+    return os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
