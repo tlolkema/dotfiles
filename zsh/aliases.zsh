@@ -10,19 +10,3 @@ alias cl=clear
 alias cat=bat
 alias nvm=fnm
 alias docker=podman
-
-function git() {
-  case "$1" in
-    diff)
-      shift
-      hunk diff --watch "$@"
-      ;;
-    show)
-      shift
-      hunk show "$@"
-      ;;
-    *)
-      command git "$@"
-      ;;
-  esac
-}

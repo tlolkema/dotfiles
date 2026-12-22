@@ -10,7 +10,7 @@ Clone this repository to `~/dotfiles`, then run:
 ./scripts/setup.sh
 ```
 
-The script installs the Homebrew bundle, Herdr through its official installer, Node 24, pi, Zap, and links the managed Vim, Zsh, Git, Ghostty, Herdr, Hunk, Zed, and pi configuration. Existing files at managed locations are backed up before being replaced.
+The script installs the Homebrew bundle, Herdr through its official installer, Node 24, pi, Zap, and links the managed Vim, Zsh, Git, Ghostty, Herdr, Zed, and pi configuration. Existing files at managed locations are backed up before being replaced.
 
 Zed installs the Aura theme and Charmed Icons extensions automatically and uses its bundled Zed Mono font. Machine-specific shell secrets belong in `zsh/secrets.zsh`, which is intentionally ignored by Git.
 
