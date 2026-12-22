@@ -1,9 +1,5 @@
 # Personal Instructions
 
-## Writing
-
-- At the start of every new conversation, load the `asd-ste100` skill by name and follow its guidance when applicable.
-
 ## Sub-agents
 
 - Start a subagent process only when the user explicitly requests one or an applicable skill instructs you to use one.
